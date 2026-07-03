@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trailer Yard Register</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#F06C00" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Trailer Register" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <style>
+    :root {
+      --orange: #F06C00;
+      --text: #111827;
+      --muted: #64748b;
+      --green-bg: #ecfdf5;
+      --green-border: #bbf7d0;
+      --green-text: #14532d;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #7f1d1d;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1e3a8a;
+      --yellow-bg: #fffbeb;
+      --yellow-border: #fde68a;
+      --yellow-text: #92400e;
+      --shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(240,108,0,0.18), transparent 35%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--orange);
+      color: white;
+      box-shadow: 0 8px 24px rgba(240,108,0,0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.82;
+    }
+
+    h1 {
+      margin: 3px 0 0;
+      font-size: 25px;
+      line-height: 1.05;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .truck-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.2);
+      display: grid;
+      place-items: center;
+      font-size: 27px;
+      flex: 0 0 auto;
+    }
+
+    .truck-line {
+      height: 4px;
+      background: repeating-linear-gradient(90deg, #fff 0px, #fff 24px, transparent 24px, transparent 36px);
+      opacity: 0.55;
+    }
+
+    main {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 14px 95px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab {
+      border: 0;
+      border-radius: 18px;
+      background: white;
+      color: var(--muted);
+      padding: 12px 6px;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .tab.active {
+      background: var(--orange);
+      color: white;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: rgba(255,255,255,0.94);
+      border: 1px solid rgba(255,255,255,0.95);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 950;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .section-subtitle {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      border: 4px solid #eef2f7;
+      background: #f8fafc;
+      color: var(--text);
+      outline: none;
+      border-radius: 24px;
+      padding: 18px 16px;
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 950;
+      text-align: center;
+      letter-spacing: 0.18em;
+      box-shadow: inset 0 2px 10px rgba(15,23,42,0.04);
+    }
+
+    .input.small, .textarea {
+      font-size: 16px;
+      letter-spacing: 0;
+      padding: 14px;
+      border-radius: 20px;
+      text-align: left;
+      border-width: 2px;
+      font-weight: 850;
+    }
+
+    .textarea {
+      min-height: 86px;
+      resize: vertical;
+      line-height: 1.35;
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--orange);
+      background: white;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .status-btn {
+      border: 1px solid #e2e8f0;
+      background: white;
+      color: #475569;
+      border-radius: 16px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 950;
+    }
+
+    .status-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: white;
+    }
+
+    .status-btn.damage.active {
+      background: #ef4444;
+      border-color: #ef4444;
+      color: white;
+    }
+
+    .button {
+      border: 0;
+      border-radius: 18px;
+      padding: 14px 14px;
+      font-size: 13px;
+      font-weight: 950;
+      color: white;
+      background: var(--orange);
+      min-height: 48px;
+    }
+
+    .button:active, .tab:active, .small-btn:active, .status-btn:active { transform: scale(0.98); }
+
+    .button.secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .button.danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .button.green {
+      background: #16a34a;
+      color: white;
+    }
+
+    .button.red {
+      background: #dc2626;
+      color: white;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .result {
+      display: none;
+      border-radius: 26px;
+      padding: 16px;
+      border: 2px solid #e5e7eb;
+      margin-top: 14px;
+    }
+
+    .result.show { display: block; }
+
+    .result.red {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .result.green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .result-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.62);
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      flex: 0 0 auto;
+    }
+
+    .result-label {
+      margin: 0;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 950;
+      opacity: 0.72;
+    }
+
+    .result-title {
+      margin: 3px 0 0;
+      font-size: 26px;
+      line-height: 1.02;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .result-note {
+      margin: 7px 0 0;
+      font-size: 13px;
+      font-weight: 750;
+      opacity: 0.82;
+    }
+
+    .list {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .empty {
+      border: 1px dashed #cbd5e1;
+      background: #f8fafc;
+      color: #94a3b8;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trailer-no {
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: 0.07em;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 10px;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .pill.dd {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .pill.sd {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .pill.info {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+
+    .pill.warn {
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow-border);
+    }
+
+    .meta {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 750;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .comment {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 9px 10px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .small-btn {
+      border: 0;
+      border-radius: 14px;
+      min-height: 38px;
+      padding: 8px;
+      font-size: 11px;
+      font-weight: 950;
+      background: white;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .small-btn.orange {
+      background: #fff7ed;
+      color: #9a3412;
+      border-color: #fed7aa;
+    }
+
+    .small-btn.danger {
+      background: #fef2f2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .small-btn.green {
+      background: #ecfdf5;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid #eef2f7;
+      border-radius: 22px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #94a3b8;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .notice {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      border-radius: 22px;
+      padding: 13px;
+      font-size: 13px;
+      font-weight: 750;
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <p class="kicker">Offline Yard Tool</p>
+        <h1>Trailer Register</h1>
+      </div>
+      <div class="truck-icon">🚛</div>
+    </div>
+    <div class="truck-line"></div>
+  </header>
+
+  <main>
+    <nav class="tabs">
+      <button class="tab active" onclick="showTab('lookup', this)">Check</button>
+      <button class="tab" onclick="showTab('today', this)">Today</button>
+      <button class="tab" onclick="showTab('database', this)">Memory</button>
+    </nav>
+
+    <section id="lookup" class="panel active">
+      <div class="card">
+        <div class="top-row">
+          <div>
+            <p class="section-title">Trailer Check</p>
+            <p class="section-subtitle">Press SD or DD to auto-save into memory</p>
+          </div>
+          <button class="button secondary" onclick="clearLookup()">Clear</button>
+        </div>
+
+        <input
+          type="number"
+          id="lookupInput"
+          class="input"
+          placeholder="0000"
+          inputmode="numeric"
+          oninput="handleLookupInput(this)"
+        />
+
+        <div id="lookupResult" class="result">
+          <div class="result-head">
+            <div id="lookupBadge" class="badge">🔎</div>
+            <div>
+              <p class="result-label">Trailer Type</p>
+              <h2 id="lookupTitle" class="result-title">Waiting</h2>
+              <p id="lookupNote" class="result-note">Enter trailer number</p>
+            </div>
+          </div>
+
+          <div class="status-grid">
+            <button id="statusEmpty" class="status-btn" onclick="setStatus('Empty')">Empty</button>
+            <button id="statusLoaded" class="status-btn" onclick="setStatus('Loaded')">Loaded</button>
+            <button id="statusDamaged" class="status-btn damage" onclick="setStatus('Damaged')">Damaged</button>
+          </div>
+
+          <textarea id="trailerComment" class="textarea" placeholder="Comments / damage note..." style="margin-top:10px;"></textarea>
+
+          <div class="btn-grid">
+            <button class="button green" onclick="saveTypeAndMemory('sd')">Single Decker</button>
+            <button class="button red" onclick="saveTypeAndMemory('dd')">Double Decker</button>
+          </div>
+
+          <div class="btn-grid">
+            <button class="button secondary" onclick="addCurrentToToday()">Add to Today</button>
+            <button class="button secondary" onclick="saveCurrentToDatabase()">Update Memory</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="section-title">Current DD Logic</p>
+        <p class="section-subtitle">
+          DD: 4xxx, 74xx, 81xx, 84xx, 89xx, 888x, 6250–6279, 6860–6879, 8083–8099, and 7398.
+        </p>
+      </div>
+    </section>
+
+    <section id="today" class="panel">
+      <div class="stats">
+        <div class="stat">
+          <div id="todayTotal" class="stat-num">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div class="stat">
+          <div id="todayDD" class="stat-num">0</div>
+          <div class="stat-label">DD</div>
+        </div>
+        <div class="stat">
+          <div id="todaySD" class="stat-num">0</div>
+          <div class="stat-label">SD</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="top-row">
+          <div>
+            <p class="section-title">Today Yard List</p>
+            <p class="section-subtitle">Saved until you clear it yourself</p>
+          </div>
+          <button class="button danger" onclick="clearTodayList()">Clear Today</button>
+        </div>
+
+        <input
+          id="todaySearch"
+          class="input small"
+          placeholder="Search number, Empty, Loaded, Damaged..."
+          oninput="renderToday()"
+        />
+
+        <div id="todayList" class="list"></div>
+      </div>
+    </section>
+
+    <section id="database" class="panel">
+      <div class="card">
+        <p class="section-title">Trailer Memory</p>
+        <p class="section-subtitle">Saved trailer numbers stay on this phone/browser</p>
+
+        <input
+          id="dbSearch"
+          class="input small"
+          placeholder="Search saved trailer memory"
+          oninput="renderDatabase()"
+          style="margin-top:12px;"
+        />
+
+        <div class="notice">
+          Pressing Single Decker or Double Decker automatically saves the trailer into memory. Status options are Empty, Loaded and Damaged.
+        </div>
+
+        <div id="databaseList" class="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEYS = {
+      db: "trailer_register_database_v5",
+      today: "trailer_register_today_v5"
+    };
+
+    let currentTrailer = "";
+    let currentResult = null;
+    let selectedStatus = "";
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function nowTime() {
+      return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function readJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function getDB() {
+      return readJSON(STORAGE_KEYS.db, {});
+    }
+
+    function saveDB(db) {
+      writeJSON(STORAGE_KEYS.db, db);
+    }
+
+    function getToday() {
+      const all = readJSON(STORAGE_KEYS.today, {});
+      return all[todayKey()] || [];
+    }
+
+    function saveToday(list) {
+      const all = readJSON(STORAGE_KEYS.today, {});
+      all[todayKey()] = list;
+      writeJSON(STORAGE_KEYS.today, all);
+    }
+
+    function limitTo4(el) {
+      el.value = String(el.value).replace(/\D/g, "").slice(0, 4);
+    }
+
+    function evaluateTrailer(numStr) {
+      const db = getDB();
+
+      if (db[numStr]) {
+        return {
+          type: db[numStr].type,
+          label: db[numStr].type === "dd" ? "Double Decker" : "Single Decker",
+          source: "Saved memory",
+          note: "Found in saved trailer memory"
+        };
+      }
+
+      const n = parseInt(numStr, 10);
+      const isDD = numStr.startsWith("4") ||
+                   numStr.startsWith("74") ||
+                   numStr.startsWith("81") ||
+                   numStr.startsWith("84") ||
+                   numStr.startsWith("89") ||
+                   numStr.startsWith("888") ||
+                   (n >= 6250 && n <= 6279) ||
+                   (n >= 6860 && n <= 6879) ||
+                   (n >= 8083 && n <= 8099) ||
+                   n === 7398;
+
+      return isDD
+        ? { type: "dd", label: "Double Decker", source: "Rule match", note: "Matched DD number rule" }
+        : { type: "sd", label: "Single Decker", source: "Default", note: "No DD rule found - shown as SD" };
+    }
+
+    function loadSavedDetails(number) {
+      const db = getDB();
+      const saved = db[number] || {};
+      selectedStatus = saved.status || "";
+      document.getElementById("trailerComment").value = saved.comment || "";
+      updateStatusButtons();
+    }
+
+    function collectDetails() {
+      return {
+        status: selectedStatus || "",
+        comment: document.getElementById("trailerComment").value.trim() || ""
+      };
+    }
+
+    function setStatus(status) {
+      selectedStatus = status;
+      updateStatusButtons();
+      if (currentTrailer.length === 4 && currentResult) {
+        saveCurrentToDatabase(false);
+      }
+    }
+
+    function updateStatusButtons() {
+      ["Empty", "Loaded", "Damaged"].forEach(status => {
+        const el = document.getElementById("status" + status);
+        if (!el) return;
+        el.classList.toggle("active", selectedStatus === status);
+      });
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+      renderAll();
+    }
+
+    function handleLookupInput(el) {
+      limitTo4(el);
+      currentTrailer = el.value;
+
+      if (currentTrailer.length === 4) {
+        currentResult = evaluateTrailer(currentTrailer);
+        showResult(currentResult);
+        loadSavedDetails(currentTrailer);
+      } else {
+        currentResult = null;
+        document.getElementById("lookupResult").className = "result";
+      }
+    }
+
+    function showResult(res) {
+      const box = document.getElementById("lookupResult");
+      const badge = document.getElementById("lookupBadge");
+      const title = document.getElementById("lookupTitle");
+      const note = document.getElementById("lookupNote");
+
+      box.className = "result show " + (res.type === "dd" ? "red" : "green");
+      badge.textContent = res.type === "dd" ? "🔴" : "🟢";
+      title.textContent = res.label;
+      note.textContent = res.note + " · " + res.source;
+    }
+
+    function saveTypeAndMemory(type) {
+      if (currentTrailer.length !== 4) return;
+
+      const details = collectDetails();
+      const db = getDB();
+
+      db[currentTrailer] = {
+        ...(db[currentTrailer] || {}),
+        type,
+        status: details.status,
+        comment: details.comment,
+        updated: new Date().toISOString()
+      };
+
+      saveDB(db);
+
+      currentResult = evaluateTrailer(currentTrailer);
+      showResult(currentResult);
+      updateTodayIfExists(currentTrailer);
+      renderAll();
+    }
+
+    function saveCurrentToDatabase(refresh = true) {
+      if (currentTrailer.length !== 4 || !currentResult) return;
+
+      const details = collectDetails();
+      const db = getDB();
+
+      db[currentTrailer] = {
+        ...(db[currentTrailer] || {}),
+        type: currentResult.type,
+        status: details.status,
+        comment: details.comment,
+        updated: new Date().toISOString()
+      };
+
+      saveDB(db);
+      updateTodayIfExists(currentTrailer);
+
+      if (refresh) {
+        currentResult = evaluateTrailer(currentTrailer);
+        showResult(currentResult);
+        renderAll();
+      }
+    }
+
+    function updateTodayIfExists(number) {
+      const db = getDB();
+      const saved = db[number];
+      if (!saved) return;
+
+      const list = getToday().map(item => {
+        if (item.number === number) {
+          return {
+            ...item,
+            type: saved.type,
+            status: saved.status || "",
+            comment: saved.comment || ""
+          };
+        }
+        return item;
+      });
+
+      saveToday(list);
+    }
+
+    function addCurrentToToday() {
+      if (currentTrailer.length !== 4 || !currentResult) return;
+
+      saveCurrentToDatabase(false);
+
+      const details = collectDetails();
+      const list = getToday();
+      const existingIndex = list.findIndex(item => item.number === currentTrailer);
+
+      const item = {
+        number: currentTrailer,
+        type: currentResult.type,
+        status: details.status,
+        comment: details.comment,
+        time: nowTime(),
+        added: new Date().toISOString()
+      };
+
+      if (existingIndex >= 0) {
+        list[existingIndex] = item;
+      } else {
+        list.unshift(item);
+      }
+
+      saveToday(list);
+      renderAll();
+    }
+
+    function clearLookup() {
+      document.getElementById("lookupInput").value = "";
+      document.getElementById("trailerComment").value = "";
+      selectedStatus = "";
+      updateStatusButtons();
+      currentTrailer = "";
+      currentResult = null;
+      document.getElementById("lookupResult").className = "result";
+      document.getElementById("lookupInput").focus();
+    }
+
+    function clearTodayList() {
+      if (!confirm("Clear today's yard list? Trailer memory will stay saved.")) return;
+      saveToday([]);
+      renderAll();
+    }
+
+    function removeToday(number) {
+      const list = getToday().filter(item => item.number !== number);
+      saveToday(list);
+      renderAll();
+    }
+
+    function updateType(number, type) {
+      const db = getDB();
+      db[number] = { ...(db[number] || {}), type, updated: new Date().toISOString() };
+      saveDB(db);
+
+      const list = getToday().map(item => {
+        if (item.number === number) item.type = type;
+        return item;
+      });
+      saveToday(list);
+
+      if (currentTrailer === number) {
+        currentResult = evaluateTrailer(number);
+        showResult(currentResult);
+      }
+
+      renderAll();
+    }
+
+    function editItem(number) {
+      const db = getDB();
+      const today = getToday();
+      const item = today.find(i => i.number === number) || db[number] || {};
+
+      const status = prompt("Status: Empty, Loaded or Damaged", item.status || "");
+      if (status === null) return;
+
+      const cleanedStatus = status.trim().toLowerCase();
+      let finalStatus = "";
+      if (cleanedStatus === "empty") finalStatus = "Empty";
+      if (cleanedStatus === "loaded") finalStatus = "Loaded";
+      if (cleanedStatus === "damaged") finalStatus = "Damaged";
+
+      const comment = prompt("Comments / damage note:", item.comment || "");
+      if (comment === null) return;
+
+      const type = item.type || (db[number]?.type) || evaluateTrailer(number).type;
+
+      db[number] = {
+        ...(db[number] || {}),
+        type,
+        status: finalStatus,
+        comment: comment.trim(),
+        updated: new Date().toISOString()
+      };
+      saveDB(db);
+
+      const list = today.map(i => {
+        if (i.number === number) {
+          return {
+            ...i,
+            status: finalStatus,
+            comment: comment.trim()
+          };
+        }
+        return i;
+      });
+      saveToday(list);
+
+      renderAll();
+    }
+
+    function removeFromDatabase(number) {
+      if (!confirm("Remove this trailer from memory?")) return;
+      const db = getDB();
+      delete db[number];
+      saveDB(db);
+      renderAll();
+    }
+
+    function typeLabel(type) {
+      return type === "dd" ? "Double Decker" : "Single Decker";
+    }
+
+    function typeClass(type) {
+      return type === "dd" ? "dd" : "sd";
+    }
+
+    function statusClass(status) {
+      return status === "Damaged" ? "warn" : "info";
+    }
+
+    function statusLabel(status) {
+      return status;
+    }
+
+    function safe(text) {
+      return String(text || "").replace(/[&<>"']/g, function (m) {
+        return ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        })[m];
+      });
+    }
+
+    function itemHTML(item, context) {
+      return `
+        <div class="item">
+          <div class="item-main">
+            <div class="trailer-no">${safe(item.number)}</div>
+            <div class="pill-row">
+              <div class="pill ${typeClass(item.type)}">${typeLabel(item.type)}</div>
+              ${item.status ? `<div class="pill ${statusClass(item.status)}">${safe(statusLabel(item.status))}</div>` : ""}
+            </div>
+          </div>
+
+          <div class="meta">
+            <span>${context === "today" ? "Added " + safe(item.time || "") : "Saved in memory"}</span>
+            ${item.updated ? `<span>Updated</span>` : ""}
+          </div>
+
+          ${item.comment ? `<div class="comment">${safe(item.comment)}</div>` : ""}
+
+          <div class="actions">
+            <button class="small-btn green" onclick="updateType('${safe(item.number)}', 'sd')">SD</button>
+            <button class="small-btn orange" onclick="updateType('${safe(item.number)}', 'dd')">DD</button>
+            <button class="small-btn" onclick="editItem('${safe(item.number)}')">Edit</button>
+            ${
+              context === "today"
+              ? `<button class="small-btn danger" onclick="removeToday('${safe(item.number)}')">Remove</button>`
+              : `<button class="small-btn danger" onclick="removeFromDatabase('${safe(item.number)}')">Delete</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderToday() {
+      const q = (document.getElementById("todaySearch")?.value || "").trim().toLowerCase();
+      const allToday = getToday();
+      const list = allToday.filter(item => {
+        const text = [item.number, item.type, item.status, item.comment].join(" ").toLowerCase();
+        return text.includes(q);
+      });
+      const box = document.getElementById("todayList");
+
+      document.getElementById("todayTotal").textContent = allToday.length;
+      document.getElementById("todayDD").textContent = allToday.filter(i => i.type === "dd").length;
+      document.getElementById("todaySD").textContent = allToday.filter(i => i.type === "sd").length;
+
+      if (!list.length) {
+        box.innerHTML = `<div class="empty">No trailers in today's yard list</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(item => itemHTML(item, "today")).join("");
+    }
+
+    function renderDatabase() {
+      const q = (document.getElementById("dbSearch")?.value || "").trim().toLowerCase();
+      const db = getDB();
+      const items = Object.keys(db)
+        .sort()
+        .map(number => ({ number, ...db[number] }))
+        .filter(item => {
+          const text = [item.number, item.type, item.status, item.comment].join(" ").toLowerCase();
+          return text.includes(q);
+        });
+
+      const box = document.getElementById("databaseList");
+
+      if (!items.length) {
+        box.innerHTML = `<div class="empty">No saved trailer numbers yet</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(item => itemHTML(item, "database")).join("");
+    }
+
+    function renderAll() {
+      renderToday();
+      renderDatabase();
+    }
+
+    renderAll();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function (err) {
+          console.log("Service worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#F06C00"/>
+  <rect x="92" y="163" width="276" height="143" rx="25" fill="white"/>
+  <rect x="358" y="204" width="66" height="102" rx="15" fill="white"/>
+  <circle cx="158" cy="337" r="30" fill="#111827"/>
+  <circle cx="353" cy="337" r="30" fill="#111827"/>
+  <text x="256" y="138" text-anchor="middle" font-family="Arial, sans-serif" font-size="61" font-weight="900" fill="white">TR</text>
+</svg>
